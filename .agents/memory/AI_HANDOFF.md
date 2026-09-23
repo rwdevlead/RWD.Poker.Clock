@@ -21,6 +21,8 @@ The MVP application is fully implemented, verified, and operational. All core fe
 | Developer & User Documentation | Complete | Comprehensive README developer guide, in-app HelpModal, PWA install workflows |
 
 ## Recent Progress
+- Synchronized `.agents` standards and templates from upstream framework: added `git-and-pr-standards.md`, `commit-template.md`, `pull-request-template.md`, and the `/create-pr` skill.
+- Updated root `AGENTS.md` and aligned `workflow-standards.md` and `/commit-cleanup` skill to resolve cross-repository links and keep standards scoped strictly to `RWD.Poker.Clock`.
 - Added official "Real World Developers" copyright across HTML comments, meta tags, footer, and settings dialog.
 - Imported and deployed official brand graphics from `/Users/ka8kgj/Documents/Source/RWD.Graphics` (`favicon.ico`, `rwd-globe.svg`, `rwd-globe.png`, `pwa-192x192.png`, `pwa-512x512.png`).
 - Documented cross-platform PWA installation instructions (Desktop Chrome/Edge/Brave, Android, iOS Safari) in both the root developer guide ([`README.md`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/README.md)) and the in-app help modal ([`HelpModal.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/help/HelpModal.tsx)).

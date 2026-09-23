@@ -25,6 +25,7 @@ This file provides instructions for AI agents assisting developers on this proje
 All AI assistants must adhere to the mandatory standards in `.agents/standards/`:
 
 - **Coding Standards:** Follow [.agents/standards/coding-standards.md](file:///.agents/standards/coding-standards.md) for clean architecture, separation of concerns, defensive programming, and pre-commit hygiene.
+- **Git & PR Standards:** Follow [.agents/standards/git-and-pr-standards.md](file:///.agents/standards/git-and-pr-standards.md) for branch naming, conventional commit messages, pull request hygiene, and pre-PR quality gates.
 - **Documentation Standards:** Follow [.agents/standards/documentation-standards.md](file:///.agents/standards/documentation-standards.md) for README maintenance and documentation synchronization.
 - **Code Documentation & Comments:** Follow [.agents/standards/code-documentation-standards.md](file:///.agents/standards/code-documentation-standards.md). Plain-language comments are required: short statements anyone can follow, one idea per sentence, no jargon, short words over long words, explaining intent (why) rather than restating code.
 - **Workflow Standards:** Follow [.agents/standards/workflow-standards.md](file:///.agents/standards/workflow-standards.md) for the 5-phase SDLC (`Orient` -> `Plan` -> `Implement` -> `Verify` -> `Hand Off`).
