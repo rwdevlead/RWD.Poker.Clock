@@ -165,8 +165,9 @@ export function SettingsModal({
 
         {/* Footer with Copyright and Close */}
         <div className="flex items-center justify-between border-t border-slate-800 pt-4">
-          <div className="text-[11px] text-slate-500">
-            © 2026 RWD. All rights reserved.
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <img src="/favicon.svg" alt="Real World Developers" className="h-3.5 w-3.5 opacity-80" />
+            <span>© 2026 Real World Developers. All rights reserved.</span>
           </div>
           <button
             type="button"

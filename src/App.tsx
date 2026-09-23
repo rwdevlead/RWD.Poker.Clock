@@ -301,8 +301,9 @@ export default function App(): React.JSX.Element {
         />
 
         {/* Copyright Footer */}
-        <div className="text-[10px] text-slate-400 font-mono tracking-wider">
-          © 2026 RWD. All rights reserved.
+        <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-mono tracking-wider">
+          <img src="/favicon.svg" alt="Real World Developers" className="h-3.5 w-3.5 opacity-80" />
+          <span>© 2026 Real World Developers. All rights reserved.</span>
         </div>
       </footer>
 

@@ -134,3 +134,5 @@
 - `2026-09-23`: Implemented pure domain models, drift-free wall-clock delta timing engine, Dexie IndexedDB storage, and JSON configuration export/import.
 - `2026-09-23`: Built complete UI (kiosk clock display, structure editor, chip configurator, settings, and in-app user guide).
 - `2026-09-23`: Verified PWA offline execution and executed Google Lighthouse quality audit achieving 99 Performance, 94 Accessibility, 100 Best Practices, and 100 SEO. Added copyright notices across HTML and application views.
+- `2026-09-23`: Updated copyright to full company name "Real World Developers" across HTML comments, meta tags, and UI footers. Integrated official brand assets (favicon.ico, globe-dark SVG/PNG) from RWD.Graphics. Documented cross-platform PWA installation instructions in developer guide and user help modal.
+- `2026-09-23`: Added upcoming project roadmap items: (1) plan and implement application security (CSP, input sanitization, threat model), and (2) plan deployment options and targets.

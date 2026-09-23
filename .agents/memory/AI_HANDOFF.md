@@ -1,44 +1,37 @@
 # AI_HANDOFF.md — Active Session Handoff
 
 ## Current Objective
-Provide a robust, cross-platform, offline-first Texas Hold'em tournament clock with pure wall-clock timing, full customization of blinds and chips, local persistence, PWA support, in-app human user guide, and developer documentation.
+Prepare `RWD.Poker.Clock` for production readiness by planning and implementing application security and defining production deployment options.
 
 ## Current Status
-Core application implementation is complete. The pure domain models, drift-free timer engine, Dexie IndexedDB storage, JSON import/export, Web Audio synthesizer, Screen Wake Lock, and full UI (kiosk clock display, structure editor, chip configurator, settings, and in-app user guide) are fully operational and verified with 17 passing Vitest tests.
+The MVP application is fully implemented, verified, and operational. All core features (pure wall-clock timing engine, customizable levels and chip sets, local persistence, Web Audio, Screen Wake Lock, distance-legible kiosk UI, and full offline PWA support) are in place with 17 passing Vitest tests and top Lighthouse audit scores (99/94/100/100). The user has completed the current work session.
 
 ## Active Tasks
 | Task | Status | Notes |
 | :--- | :--- | :--- |
-| Project AI Setup (`/project-ai-setup`) | Complete | Root `AGENTS.md`, `.agents/standards/`, and memory files configured |
-| Remove Blazor & Pivot to Web/React Evaluation | Complete | Updated `AGENTS.md` and `PROJECT_CONTEXT.md` |
-| Application Architecture & UI/UX Planning | Complete | Defined layouts, domain models, PWA stack, presets, and Makefile |
-| Solution Scaffolding & Tooling (Phase 3.1) | Complete | Vite + React 19 + TypeScript, Tailwind CSS v4, Dexie, Vitest, Makefile |
-| Domain Models & Core Timer Engine (Phase 3.2) | Complete | Models, delta-time arithmetic engine, chip presets, and 10 Vitest unit tests |
-| Storage & JSON Import/Export (Phase 3.3) | Complete | Dexie IndexedDB persistence, JSON export/import validator, 6 Vitest tests |
-| Hardware Services (Phase 3.4) | Complete | Web Audio API oscillator synth and Screen Wake Lock management |
-| User Interface & Components (Phase 3.5) | Complete | ClockDisplay, BlindsDisplay, ChipLegend, Controls, Editor, Chip Modal |
-| Human User Help Guide (`HelpModal`) | Complete | In-app user help view with shortcuts, clock operations, and guide |
-| Developer Documentation (`README.md`) | Complete | Root `README.md` serves as comprehensive Developer Guide with Makefile reference |
-| PWA Offline Integration (Phase 3.6) | Complete | `vite-plugin-pwa` service worker, manifest, PNG icons, and offline precache |
-| Lighthouse Quality Audit | Complete | Scored 99 Performance, 94 Accessibility, 100 Best Practices, 100 SEO |
-| HTML & UI Copyright Notices | Complete | Added copyright meta tags, HTML comments, and footer notices across views |
-| Continuous Documentation Sync | Complete | All docs, memory, guides, and tests in active sync |
+| Plan and implement security for app | Pending | CSP meta/headers, imported JSON sanitization, storage hygiene, threat model |
+| Plan deployment options | Pending | Evaluate GitHub Pages, Cloudflare Pages, Netlify, custom domain, PWA hosting |
+| Core MVP Scaffolding & Tooling | Complete | React 19 + TypeScript + Vite + Tailwind CSS v4 + Makefile |
+| Domain Models & Timer Engine | Complete | Drift-free wall-clock arithmetic with 10 unit tests |
+| IndexedDB Storage & JSON Import/Export | Complete | Dexie.js persistence with schema validation and 6 unit tests |
+| Audio & Screen Wake Lock Services | Complete | Synthesized Web Audio API sound generator + Screen Wake Lock |
+| Kiosk UI & Modal Dialogs | Complete | Distance-legible clock, structure editor, chip config, settings, help modal |
+| PWA Integration & Lighthouse Audit | Complete | Service worker precache, install hooks, manifest, Lighthouse 99/94/100/100 |
+| Real World Developers Branding & Copyright | Complete | Official RWD globe graphics, favicon.ico, and complete copyright notices |
+| Developer & User Documentation | Complete | Comprehensive README developer guide, in-app HelpModal, PWA install workflows |
 
 ## Recent Progress
-- Implemented pure domain models (`TournamentConfig`, `TournamentLevel`, `ChipDenomination`, `TimerState`).
-- Built drift-free wall-clock delta timing engine (`timer-engine.ts`) with comprehensive unit tests.
-- Pre-populated user's home game chip preset (White: 1, Red: 5, Blue: 10, Green: 25, Black: 100, Purple: 500) and standard casino presets.
-- Implemented JSON export and validated import with schema validation.
-- Configured local IndexedDB persistence with Dexie and automatic session recovery.
-- Built synthesized Web Audio chimes (60s warning tone and level advance double chime) and Screen Wake Lock service.
-- Built full kiosk UI: distance-legible clock display, blinds/ante, breaks, chip legend, and controls.
-- Built `StructureEditorModal` (level management, blind adjustments, break insertion).
-- Built `ChipConfigModal` (custom colors, arbitrary denominations, active/hidden toggles).
-- Built `HelpModal` providing clear in-app human instructions and keyboard shortcuts.
-- Converted root `README.md` into the Developer Guide with complete `Makefile` reference.
-- Verified all quality gates: `make lint`, `make test` (17 tests passing), and `make build` clean.
+- Added official "Real World Developers" copyright across HTML comments, meta tags, footer, and settings dialog.
+- Imported and deployed official brand graphics from `/Users/ka8kgj/Documents/Source/RWD.Graphics` (`favicon.ico`, `rwd-globe.svg`, `rwd-globe.png`, `pwa-192x192.png`, `pwa-512x512.png`).
+- Documented cross-platform PWA installation instructions (Desktop Chrome/Edge/Brave, Android, iOS Safari) in both the root developer guide ([`README.md`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/README.md)) and the in-app help modal ([`HelpModal.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/help/HelpModal.tsx)).
+- Verified test suite and TypeScript compiler cleanliness (`make test` passes 17/17 tests; `make lint` has 0 errors).
+- Logged new roadmap tasks into project memory for the upcoming session: application security and deployment planning.
 
 ## Immediate Next Action
-Application is ready for live user testing:
-- Launch local dev server with `make dev`.
-- Verify user experience, keyboard shortcuts, chip customization, and tournament operations.
+On the next visit, pick up with:
+1. **Plan & Implement Application Security:**
+   - Define Content Security Policy (CSP) for the standalone PWA.
+   - Review and strengthen input sanitization on JSON import and user text inputs.
+   - Assess client-side storage security and offline threat model.
+2. **Plan Deployment Options:**
+   - Define deployment strategies, target hosting platforms (e.g., GitHub Pages, Cloudflare Pages, Netlify, AWS S3/CloudFront), base path configuration, and automated build/release pipelines.

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Modal } from '../common/Modal';
-import { Play, Shield, Sliders } from 'lucide-react';
+import { Play, Shield, Sliders, Download } from 'lucide-react';
 
 interface HelpModalProps {
   isOpen: boolean;
@@ -106,6 +106,28 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps): React.JSX.Elemen
             The clock automatically saves your game state into your browser. If you close your browser tab or your device goes to sleep, your tournament will resume right where you left off.
             You can export your configuration to a JSON file to share with others or keep as an offline backup.
           </p>
+        </section>
+
+        {/* PWA Installation Instructions */}
+        <section className="rounded-xl bg-slate-800/60 p-4 border border-slate-700/60 space-y-3">
+          <h3 className="font-bold text-white text-base flex items-center gap-2">
+            <Download className="h-4 w-4 text-emerald-400" />
+            <span>Installing as an Offline App (PWA)</span>
+          </h3>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            You can install this clock onto your laptop, tablet, or phone to run full tournaments without an active internet connection:
+          </p>
+          <ul className="space-y-1.5 list-disc list-inside text-xs text-slate-300">
+            <li>
+              <strong>Desktop (Chrome, Edge, Brave):</strong> Click the <em>Install</em> button in the top navigation bar or the install monitor icon in your browser address bar. It runs in its own window without browser tabs.
+            </li>
+            <li>
+              <strong>Android:</strong> Tap the <em>Install</em> button or select <em>Add to Home Screen</em> from the Chrome menu to install it like a native store app.
+            </li>
+            <li>
+              <strong>iPhone & iPad (Safari):</strong> Tap the Safari <em>Share</em> button and tap <em>Add to Home Screen</em> to launch the clock full-screen in kiosk mode.
+            </li>
+          </ul>
         </section>
 
         {/* Modal Close Button */}

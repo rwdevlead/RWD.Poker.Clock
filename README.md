@@ -152,3 +152,24 @@ The production application is verified with Google Lighthouse and adheres to all
   - Apple touch icon and meta tags for iOS Safari home screen installation.
   - Native browser install prompt integration (`usePwaInstall`).
 
+### Production PWA Installation & User Experience
+
+When the application is published to any HTTPS hosting environment, users can install the poker clock directly onto their devices as a native application:
+
+1. **Desktop (Google Chrome, Microsoft Edge, Brave):**
+   - An **"Install" icon** (computer monitor with a down arrow) automatically appears on the right side of the browser's address bar.
+   - The in-app **"Install"** button in the header bar and **Settings** dialog will activate.
+   - Clicking install adds the clock to the system application launcher (macOS Applications, Windows Start Menu/Taskbar, or Linux launcher), running in a clean, standalone window without browser tabs or address bars.
+
+2. **Android (Chrome & Samsung Internet):**
+   - A native "Add to Home screen" / "Install App" prompt appears at the bottom of the screen, or the user can tap the in-app **"Install"** button.
+   - The application installs directly into the app drawer and home screen with the official Real World Developers icon.
+
+3. **iOS & iPadOS (Apple Safari):**
+   - Users tap the **Share** button in Safari and select **"Add to Home Screen"**.
+   - Due to the configured Apple touch meta tags and icon, the clock launches full-screen in kiosk mode with zero Safari navigation bars.
+
+4. **100% Offline Capability:**
+   - After installation (or upon the first visit in any modern browser), all application code, styles, sound synthesizers, and database storage are permanently cached on the client device.
+   - Tournaments can be run entirely without an internet connection (e.g. in basements, community halls, or flight mode).
+
