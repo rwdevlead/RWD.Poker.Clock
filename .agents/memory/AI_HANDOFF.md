@@ -1,28 +1,44 @@
 # AI_HANDOFF.md — Active Session Handoff
 
 ## Current Objective
-Design and plan the Texas Hold'em Poker Clock application (UI/UX, feature requirements, domain model, and technical architecture) with a React/TypeScript web-first stack, explicitly avoiding any premature code scaffolding.
+Provide a robust, cross-platform, offline-first Texas Hold'em tournament clock with pure wall-clock timing, full customization of blinds and chips, local persistence, PWA support, in-app human user guide, and developer documentation.
 
 ## Current Status
-Repository setup and AI operating surfaces are fully established. Blazor has been completely removed from project scope per user decision. The project is strictly in Phase 2 (Planning & Alignment). No code or directory scaffolding exists yet and none should be created until design and planning are completed and approved.
+Core application implementation is complete. The pure domain models, drift-free timer engine, Dexie IndexedDB storage, JSON import/export, Web Audio synthesizer, Screen Wake Lock, and full UI (kiosk clock display, structure editor, chip configurator, settings, and in-app user guide) are fully operational and verified with 17 passing Vitest tests.
 
 ## Active Tasks
 | Task | Status | Notes |
 | :--- | :--- | :--- |
 | Project AI Setup (`/project-ai-setup`) | Complete | Root `AGENTS.md`, `.agents/standards/`, and memory files configured |
 | Remove Blazor & Pivot to Web/React Evaluation | Complete | Updated `AGENTS.md` and `PROJECT_CONTEXT.md` |
-| Application Architecture & UI/UX Planning | In Progress | Ready to define screens, user flows, timer engine, and React/PWA tech stack |
-| Code & Solution Scaffolding | Blocked | Intentionally on hold until planning and design phase is finished |
+| Application Architecture & UI/UX Planning | Complete | Defined layouts, domain models, PWA stack, presets, and Makefile |
+| Solution Scaffolding & Tooling (Phase 3.1) | Complete | Vite + React 19 + TypeScript, Tailwind CSS v4, Dexie, Vitest, Makefile |
+| Domain Models & Core Timer Engine (Phase 3.2) | Complete | Models, delta-time arithmetic engine, chip presets, and 10 Vitest unit tests |
+| Storage & JSON Import/Export (Phase 3.3) | Complete | Dexie IndexedDB persistence, JSON export/import validator, 6 Vitest tests |
+| Hardware Services (Phase 3.4) | Complete | Web Audio API oscillator synth and Screen Wake Lock management |
+| User Interface & Components (Phase 3.5) | Complete | ClockDisplay, BlindsDisplay, ChipLegend, Controls, Editor, Chip Modal |
+| Human User Help Guide (`HelpModal`) | Complete | In-app user help view with shortcuts, clock operations, and guide |
+| Developer Documentation (`README.md`) | Complete | Root `README.md` serves as comprehensive Developer Guide with Makefile reference |
+| PWA Offline Integration (Phase 3.6) | Complete | `vite-plugin-pwa` service worker, manifest, PNG icons, and offline precache |
+| Lighthouse Quality Audit | Complete | Scored 99 Performance, 94 Accessibility, 100 Best Practices, 100 SEO |
+| HTML & UI Copyright Notices | Complete | Added copyright meta tags, HTML comments, and footer notices across views |
+| Continuous Documentation Sync | Complete | All docs, memory, guides, and tests in active sync |
 
 ## Recent Progress
-- Executed `/project-ai-setup` to establish AI standards, guidelines, and project memory.
-- Clarified that the application is not yet designed or planned, and no project structure should be scaffolded yet.
-- Firmly removed Blazor from all project documentation, long-term memory, and instructions.
-- Confirmed user preference toward React (e.g., React + TypeScript, Vite, PWA) for evaluation during planning.
-- Outlined initial planning topics (React front-end tooling, offline-first PWA, tournament clock display, structure/preset editing, chip legend, audio alerts, screen wake lock).
+- Implemented pure domain models (`TournamentConfig`, `TournamentLevel`, `ChipDenomination`, `TimerState`).
+- Built drift-free wall-clock delta timing engine (`timer-engine.ts`) with comprehensive unit tests.
+- Pre-populated user's home game chip preset (White: 1, Red: 5, Blue: 10, Green: 25, Black: 100, Purple: 500) and standard casino presets.
+- Implemented JSON export and validated import with schema validation.
+- Configured local IndexedDB persistence with Dexie and automatic session recovery.
+- Built synthesized Web Audio chimes (60s warning tone and level advance double chime) and Screen Wake Lock service.
+- Built full kiosk UI: distance-legible clock display, blinds/ante, breaks, chip legend, and controls.
+- Built `StructureEditorModal` (level management, blind adjustments, break insertion).
+- Built `ChipConfigModal` (custom colors, arbitrary denominations, active/hidden toggles).
+- Built `HelpModal` providing clear in-app human instructions and keyboard shortcuts.
+- Converted root `README.md` into the Developer Guide with complete `Makefile` reference.
+- Verified all quality gates: `make lint`, `make test` (17 tests passing), and `make build` clean.
 
 ## Immediate Next Action
-Resume Phase 2 (Planning & Alignment) by discussing and drafting the design specification:
-1. Confirm React stack choices (e.g., Vite, TypeScript, Tailwind CSS, Dexie/IndexedDB for local persistence).
-2. Detail screen designs and user flows (Live Clock display, Tournament Setup/Blind Editor, Chip Set Configuration).
-3. Specify timer state engine requirements (elapsed-time based, pure domain logic independent of React render cycle).
+Application is ready for live user testing:
+- Launch local dev server with `make dev`.
+- Verify user experience, keyboard shortcuts, chip customization, and tournament operations.

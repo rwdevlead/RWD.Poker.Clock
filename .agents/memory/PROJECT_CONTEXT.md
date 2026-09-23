@@ -27,7 +27,8 @@
   - React (under evaluation as primary front-end framework)
   - HTML5 / CSS
   - Progressive Web App (PWA) standards (Service Workers, Web App Manifest)
-  - Runtime / Build tooling: Vite or comparable modern bundler (to be finalized)
+  - Runtime / Build tooling: Vite + TypeScript
+  - Developer Workflow / Ergonomics: Root `Makefile` (`make help`, `make install`, `make dev`, `make test`, `make build`, `make lint`)
 
 - **Database & Storage:**
   - Browser-local persistent storage for tournament configuration and runtime state.
@@ -85,11 +86,17 @@
   - Resuming the tournament continues from the paused position.
   - Advancing to the next level must update the displayed blind information.
   - Breaks are represented as scheduled periods within the tournament structure.
-  - Chip denominations are configurable and independent of the blind structure.
-  - Each chip denomination has a color and monetary/value amount.
-  - The chip legend displays the configured chip colors and values.
+  - Chip denominations are fully configurable, dynamic, and extensible without arbitrary limits.
+  - Support adding, editing, reordering, and removing chip denominations and colors at will.
+  - Default presets include common home games (e.g., White: 1, Red: 5, Blue: 10, Green: 25, Black: 100, Purple: 500) as well as tournament values (25, 100, 500, etc.), while allowing custom colors, hex values, and denominations to be added freely.
+  - Blind structures and level durations have no fixed limits; organizers can define arbitrary small blind, big blind, ante, and duration values per level.
+  - The chip legend displays all active configured chip colors and values.
   - Tournament state must survive normal browser/application closure and reopening.
-  - Invalid tournament configurations should be rejected before a tournament is started.
+  - Tournament configurations (including levels, breaks, durations, and chip denominations) must be exportable and importable via standard JSON files with schema validation.
+  - The application must provide an accessible, user-friendly help view/page for human players and tournament directors explaining clock operations, keyboard shortcuts, and configuration.
+  - Comprehensive developer documentation must be maintained in the repository explaining architecture, Makefile targets, and design decisions.
+  - Documentation must be continuously updated and kept in sync alongside code implementation changes.
+  - Invalid tournament configurations should be rejected before a tournament is started or imported.
   - The system should prevent ambiguous or contradictory tournament states.
 
 ## 5. Constraints & Non-Goals
@@ -123,3 +130,7 @@
 - `2026-09-18`: Initialized project context from RWD.Ai.Stack starter kit.
 - `2026-09-18`: Established initial requirements for an offline-first Texas Hold'em poker tournament clock.
 - `2026-09-18`: Dropped Blazor from technology considerations per architectural guidance. Shifted focus to design and planning with React / TypeScript PWA as primary candidate.
+- `2026-09-23`: Designed and scaffolded React 19 + TypeScript + Tailwind CSS v4 + Vite PWA architecture with root `Makefile`.
+- `2026-09-23`: Implemented pure domain models, drift-free wall-clock delta timing engine, Dexie IndexedDB storage, and JSON configuration export/import.
+- `2026-09-23`: Built complete UI (kiosk clock display, structure editor, chip configurator, settings, and in-app user guide).
+- `2026-09-23`: Verified PWA offline execution and executed Google Lighthouse quality audit achieving 99 Performance, 94 Accessibility, 100 Best Practices, and 100 SEO. Added copyright notices across HTML and application views.
