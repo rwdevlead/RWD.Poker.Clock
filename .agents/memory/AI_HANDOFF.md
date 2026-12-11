@@ -9,6 +9,7 @@ The MVP application is fully implemented, verified, and operational. All core fe
 ## Active Tasks
 | Task | Status | Notes |
 | :--- | :--- | :--- |
+| Fix sound not working in between blinds | Pending | Investigate and fix audio chime not playing during blind level transitions |
 | Plan and implement security for app | Pending | CSP meta/headers, imported JSON sanitization, storage hygiene, threat model |
 | Plan deployment options | Pending | Evaluate GitHub Pages, Cloudflare Pages, Netlify, custom domain, PWA hosting |
 | Core MVP Scaffolding & Tooling | Complete | React 19 + TypeScript + Vite + Tailwind CSS v4 + Makefile |
@@ -21,13 +22,24 @@ The MVP application is fully implemented, verified, and operational. All core fe
 | Developer & User Documentation | Complete | Comprehensive README developer guide, in-app HelpModal, PWA install workflows |
 
 ## Recent Progress
-- Synchronized `.agents` standards and templates from upstream framework: added `git-and-pr-standards.md`, `commit-template.md`, `pull-request-template.md`, and the `/create-pr` skill.
+- Implemented user-requested UI and audio sizing adjustments:
+  1. Enlarged the next level and break preview card with larger typography and padding ([`NextLevelPreview.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/clock/NextLevelPreview.tsx)).
+  2. Enlarged the top menu / header bar with larger title typography, level badges, bigger button targets, and larger action icons ([`App.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/App.tsx)).
+  3. Enlarged chip tokens, labels, and container in chip legend ([`ChipLegend.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/clock/ChipLegend.tsx) and [`ChipPreview.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/chips/ChipPreview.tsx)).
+  4. Enlarged copyright notice and brand icon in both footer ([`App.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/App.tsx)) and settings dialog ([`SettingsModal.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/settings/SettingsModal.tsx)).
+  5. Enlarged the "Current Blinds" label for distant visibility while keeping numeric blinds values untouched ([`BlindsDisplay.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/clock/BlindsDisplay.tsx)).
+  6. Boosted blind change chime volume with rich triangle harmonics and near-full digital gain ([`audio-service.ts`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/services/audio-service.ts)).
+- Synchronized `.agents` standards, templates, and skills from upstream framework (`RWD.Ai.Stack`):
+  - Updated `/commit-cleanup` with branch protection against direct commits to `main`, push choice gate, explicit file staging, and scoped execution links.
+  - Updated `/create-pr` with pure git workflow, `git fetch` before diff, squash-merge changelog (`## Commits`), mandatory URL parameter pre-population, and server-side completion gate.
+  - Updated PR templates (`.agents/templates/` and `.github/`) with dedicated "What's New", "What Changed", and "Commits" sections.
+  - Updated `commit-template.md` with Angular versioning bump callouts.
+  - Updated `git-and-pr-standards.md` and `workflow-standards.md`.
 - Updated root `AGENTS.md` and aligned `workflow-standards.md` and `/commit-cleanup` skill to resolve cross-repository links and keep standards scoped strictly to `RWD.Poker.Clock`.
 - Added official "Real World Developers" copyright across HTML comments, meta tags, footer, and settings dialog.
 - Imported and deployed official brand graphics from `/Users/ka8kgj/Documents/Source/RWD.Graphics` (`favicon.ico`, `rwd-globe.svg`, `rwd-globe.png`, `pwa-192x192.png`, `pwa-512x512.png`).
-- Documented cross-platform PWA installation instructions (Desktop Chrome/Edge/Brave, Android, iOS Safari) in both the root developer guide ([`README.md`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/README.md)) and the in-app help modal ([`HelpModal.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/help/HelpModal.tsx)).
-- Verified test suite and TypeScript compiler cleanliness (`make test` passes 17/17 tests; `make lint` has 0 errors).
-- Logged new roadmap tasks into project memory for the upcoming session: application security and deployment planning.
+- Documented cross-platform PWA installation instructions in both [`README.md`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/README.md) and [`HelpModal.tsx`](file:///Users/ka8kgj/Documents/Source/RWD.Poker.Clock/src/components/help/HelpModal.tsx).
+- Verified test suite and TypeScript compiler cleanliness (`npm run build`, `npm test` passes 17/17 tests, `npm run lint` passes 0 errors).
 
 ## Immediate Next Action
 On the next visit, pick up with:

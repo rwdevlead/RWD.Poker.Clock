@@ -50,7 +50,7 @@ export function BlindsDisplay({ config, state }: BlindsDisplayProps): React.JSX.
   return (
     <div className="flex flex-col items-center justify-center py-1 select-none">
       {/* Blinds Title & Values */}
-      <div className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">
+      <div className="text-sm sm:text-base md:text-lg lg:text-xl font-extrabold uppercase tracking-widest text-slate-300 mb-0.5 sm:mb-1">
         Current Blinds
       </div>
       <div className="flex items-baseline justify-center gap-2 sm:gap-4 font-black tracking-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white">

@@ -83,10 +83,10 @@ class AudioService {
 
   // Play a short warning beep (e.g. 60 seconds remaining).
   public playWarningAlert(): void {
-    this.playTone(880, 0.25, 'triangle', 0.25); // High A note
+    this.playTone(880, 0.25, 'triangle', 0.65); // High A note
   }
 
-  // Play a celebratory double chime when blinds advance to the next level.
+  // Play a clear, loud double chime when blinds advance to the next level.
   public playLevelAdvanceAlert(): void {
     if (this.isMuted) {
       return;
@@ -97,12 +97,12 @@ class AudioService {
       return;
     }
 
-    // Play first bell note (C5 - 523Hz).
-    this.playTone(523.25, 0.4, 'sine', 0.3);
+    // Play first bell note (C5 - 523.25Hz) with strong volume and triangle harmonics.
+    this.playTone(523.25, 0.45, 'triangle', 0.85);
 
-    // Play second bell note (G5 - 783.99Hz) a fraction of a second later.
+    // Play second higher bell note (G5 - 783.99Hz) a fraction of a second later.
     setTimeout(() => {
-      this.playTone(783.99, 0.6, 'sine', 0.35);
+      this.playTone(783.99, 0.75, 'triangle', 0.9);
     }, 200);
   }
 

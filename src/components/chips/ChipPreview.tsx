@@ -28,13 +28,13 @@ export function ChipPreview({ chip, size = 'md' }: ChipPreviewProps): React.JSX.
   const sizeClasses = {
     sm: 'w-10 h-10 text-xs border-2',
     md: 'w-14 h-14 text-sm border-[3px]',
-    lg: 'w-20 h-20 text-lg border-4',
+    lg: 'w-18 h-18 sm:w-22 sm:h-22 text-base sm:text-xl border-4',
   }[size];
 
   const stripeColor = chip.accentColorHex || (textColor === '#ffffff' ? '#ffffff' : '#1e293b');
 
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="flex flex-col items-center gap-1 sm:gap-1.5">
       <div
         className={`relative flex items-center justify-center rounded-full font-black shadow-lg transition-transform hover:scale-105 select-none ${sizeClasses}`}
         style={{
@@ -47,14 +47,14 @@ export function ChipPreview({ chip, size = 'md' }: ChipPreviewProps): React.JSX.
       >
         {/* Inner dashed ring resembling a casino poker chip */}
         <div
-          className="absolute inset-1 rounded-full border border-dashed opacity-70 pointer-events-none"
+          className="absolute inset-1 sm:inset-1.5 rounded-full border border-dashed opacity-70 pointer-events-none"
           style={{ borderColor: textColor }}
         />
-        <span className="relative z-10 font-mono tracking-tight font-extrabold">{formattedValue}</span>
+        <span className="relative z-10 font-mono tracking-tight font-black">{formattedValue}</span>
       </div>
 
       {chip.label && size !== 'sm' && (
-        <span className="text-[11px] text-slate-400 font-medium truncate max-w-16 text-center">
+        <span className="text-xs sm:text-sm text-slate-300 font-semibold truncate max-w-20 text-center">
           {chip.label}
         </span>
       )}

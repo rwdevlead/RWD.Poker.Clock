@@ -28,15 +28,15 @@ export function ChipLegend({ chips, onConfigureClick }: ChipLegendProps): React.
   return (
     <div
       onClick={onConfigureClick}
-      className="flex items-center justify-center gap-4 sm:gap-6 py-2 px-4 rounded-xl bg-slate-900/60 border border-slate-800/80 cursor-pointer hover:bg-slate-900/90 transition-all"
+      className="flex items-center justify-center gap-3 sm:gap-6 py-2 sm:py-3 px-4 sm:px-6 rounded-2xl bg-slate-900/70 border border-slate-800/80 cursor-pointer hover:bg-slate-900/95 transition-all shadow-sm"
       title="Click to customize chips"
     >
-      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
+      <span className="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-wider text-slate-300 hidden sm:inline">
         Chips:
       </span>
-      <div className="flex items-center gap-3 sm:gap-5 overflow-x-auto py-1">
+      <div className="flex items-center gap-3 sm:gap-6 overflow-x-auto py-1">
         {activeChips.map((chip) => (
-          <ChipPreview key={chip.id} chip={chip} size="md" />
+          <ChipPreview key={chip.id} chip={chip} size="lg" />
         ))}
       </div>
     </div>

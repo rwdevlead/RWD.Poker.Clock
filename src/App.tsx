@@ -174,95 +174,95 @@ export default function App(): React.JSX.Element {
   return (
     <div className="flex flex-col h-screen w-screen bg-slate-950 text-slate-100 overflow-hidden font-sans select-none">
       {/* Top Header Bar */}
-      <header className="flex items-center justify-between px-4 sm:px-6 py-2.5 bg-slate-900/80 border-b border-slate-800/80 z-20 shrink-0">
-        <div className="flex items-center gap-3">
-          <h1 className="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-2">
-            <span>♠</span>
-            <span className="truncate max-w-[140px] sm:max-w-xs">{config.name}</span>
+      <header className="flex items-center justify-between px-4 sm:px-8 py-3 sm:py-4 bg-slate-900/90 border-b border-slate-800/90 z-20 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <h1 className="font-black text-lg sm:text-xl md:text-2xl tracking-tight text-white flex items-center gap-2">
+            <span className="text-emerald-400">♠</span>
+            <span className="truncate max-w-[160px] sm:max-w-sm md:max-w-md">{config.name}</span>
           </h1>
-          <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-semibold text-emerald-400 border border-slate-700/80">
+          <span className="rounded-lg bg-slate-800 px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-bold text-emerald-400 border border-slate-700/90">
             {levelNumberText}
           </span>
-          <span className="hidden md:flex items-center gap-1 text-xs text-slate-400">
-            <Clock className="h-3 w-3" />
+          <span className="hidden md:flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-400">
+            <Clock className="h-4 w-4 text-slate-400" />
             <span>Total: {formatTotalElapsed(state.totalElapsedSeconds)}</span>
           </span>
         </div>
 
         {/* Header Navigation Actions */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           {/* Direct Install PWA button when install prompt is available */}
           {canInstall && (
             <button
               onClick={triggerInstall}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors shadow-sm"
+              className="flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors shadow-sm"
               title="Install Poker Clock as offline desktop/mobile app"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-4 w-4" />
               <span className="hidden sm:inline">Install</span>
             </button>
           )}
 
           <button
             onClick={() => setIsStructureOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="flex items-center gap-2 rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-800 hover:text-white transition-colors"
             title="Edit tournament structure and blinds"
           >
-            <Sliders className="h-4 w-4 text-emerald-400" />
+            <Sliders className="h-5 w-5 text-emerald-400" />
             <span className="hidden sm:inline">Structure</span>
           </button>
 
           <button
             onClick={() => setIsChipsOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="flex items-center gap-2 rounded-xl px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-800 hover:text-white transition-colors"
             title="Configure chip values and colors"
           >
-            <Coins className="h-4 w-4 text-amber-400" />
+            <Coins className="h-5 w-5 text-amber-400" />
             <span className="hidden sm:inline">Chips</span>
           </button>
 
           <button
             onClick={handleToggleMute}
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="rounded-xl p-2.5 sm:p-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
             title={isMuted ? 'Unmute sounds' : 'Mute sounds'}
             aria-label="Toggle mute"
           >
             {isMuted ? (
-              <VolumeX className="h-4 w-4 text-rose-400" />
+              <VolumeX className="h-5 w-5 text-rose-400" />
             ) : (
-              <Volume2 className="h-4 w-4 text-slate-300" />
+              <Volume2 className="h-5 w-5 text-slate-300" />
             )}
           </button>
 
           <button
             onClick={toggleFullscreen}
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors hidden sm:block"
+            className="rounded-xl p-2.5 sm:p-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors hidden sm:block"
             title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen (F)'}
             aria-label="Toggle fullscreen"
           >
             {isFullscreen ? (
-              <Minimize2 className="h-4 w-4 text-cyan-400" />
+              <Minimize2 className="h-5 w-5 text-cyan-400" />
             ) : (
-              <Maximize2 className="h-4 w-4 text-slate-300" />
+              <Maximize2 className="h-5 w-5 text-slate-300" />
             )}
           </button>
 
           <button
             onClick={() => setIsHelpOpen(true)}
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="rounded-xl p-2.5 sm:p-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
             title="Open user guide and shortcuts (?)"
             aria-label="Help and shortcuts"
           >
-            <HelpCircle className="h-4 w-4 text-cyan-400" />
+            <HelpCircle className="h-5 w-5 text-cyan-400" />
           </button>
 
           <button
             onClick={() => setIsSettingsOpen(true)}
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="rounded-xl p-2.5 sm:p-3 text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
             title="Clock settings"
             aria-label="Settings"
           >
-            <Settings className="h-4 w-4 text-slate-300" />
+            <Settings className="h-5 w-5 text-slate-300" />
           </button>
         </div>
       </header>
@@ -301,8 +301,8 @@ export default function App(): React.JSX.Element {
         />
 
         {/* Copyright Footer */}
-        <div className="flex items-center gap-1.5 text-[10px] text-slate-400 font-mono tracking-wider">
-          <img src="/favicon.svg" alt="Real World Developers" className="h-3.5 w-3.5 opacity-80" />
+        <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-400 font-mono tracking-wider">
+          <img src="/favicon.svg" alt="Real World Developers" className="h-4 w-4 sm:h-5 sm:w-5 opacity-90" />
           <span>© 2026 Real World Developers. All rights reserved.</span>
         </div>
       </footer>

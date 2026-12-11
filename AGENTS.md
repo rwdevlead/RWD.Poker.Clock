@@ -34,3 +34,4 @@ All AI assistants must adhere to the mandatory standards in `.agents/standards/`
 - **Strict Scope Control:** Do not refactor code outside the defined scope of the instruction without explicit user permission.
 - **Selective Verification:** Verify changes with tests or build checks when making functional updates. If writing comments or documentation only, running builds and unit tests is not required.
 - **Clear Communication:** Provide concise summaries of work completed and highlight any open questions.
+- **Branch Cleanup on Main:** Whenever switching back to local `main`, ask the user if they want to clean up other branches and follow their wishes.
